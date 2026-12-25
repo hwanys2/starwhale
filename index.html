@@ -447,7 +447,7 @@ body[data-sketch=toy] #stage:active{cursor:grabbing}
 }
 
 /* Shared and individual boarding passes use the game's original cover artwork. */
-.pass-control{--button:clamp(41px,min(4.64vw,7.5vh),76px)}
+.pass-control{--button:clamp(44px,min(4.64vw,7.5vh),76px);gap:calc(var(--button)*.315)}
 .pass-face{display:block;position:relative;aspect-ratio:1/1;flex:none;border-radius:50%;background-color:#7edfff;background-repeat:no-repeat}
 .face-0{background-image:var(--pass-together);background-size:146% auto;background-position:50% 42%}
 .face-1,.face-2{background-image:var(--pass-hero);background-size:453% auto}
@@ -484,7 +484,7 @@ body[data-sketch=toy] #stage:active{cursor:grabbing}
 .pass-score{color:#194a7a;font-size:max(15px,.53em);display:flex;align-items:center;justify-content:center;gap:.24em;line-height:1.18;border-top:.08em dashed var(--edge);width:94%;padding-top:.39em}
 .pass-score .ico{fill:#ffbc16;color:#ffaf00;filter:drop-shadow(0 .065em 0 #bc620b)}
 @media (max-aspect-ratio:1/1) {
-  .pass-control{--button:clamp(39px,10vw,54px);left:max(2.7vw,env(safe-area-inset-left));top:max(2.4vh,env(safe-area-inset-top))}
+  .pass-control{--button:clamp(44px,10vw,54px);left:max(2.7vw,env(safe-area-inset-left));top:max(2.4vh,env(safe-area-inset-top));flex-direction:column;gap:12px}
   .ticket-panel {--unit:min(7.1vw,5.1vh);padding:1.12em .5em .86em}
   .all-passes{gap:4.1%;margin-top:.81em}
   .pass-card{width:29.2%;padding:.34em .03em .26em;border-radius:.5em}
@@ -492,6 +492,52 @@ body[data-sketch=toy] #stage:active{cursor:grabbing}
   .pass-card i{width:.98em;height:.98em}
   .ticket-panel p{font-size:max(14px,.61em)}
   .pass-score{font-size:max(15px,.6em)}
+}
+/* Live character stage and the print preview. */
+body[data-screen=studio] #stage{visibility:visible;pointer-events:auto;cursor:grab}
+body[data-screen=studio] #stage:active{cursor:grabbing}
+.camera-link{color:#e34258}
+.photo-frame,.studio-help,.studio-controls{position:absolute;left:50%;transform:translateX(-50%)}
+.photo-frame{top:48%;transform:translate(-50%,-50%);--rule:clamp(3px,.68vmin,7px)}
+.photo-frame i{position:absolute;inset:0 auto auto 0;width:8%;aspect-ratio:1;border-radius:45% 0 0;border:var(--rule) solid #fffffff0;border-width:var(--rule) 0 0 var(--rule);filter:drop-shadow(0 2px 2px #005b9466)}
+.photo-frame i:nth-child(2){inset:0 0 auto auto;rotate:90deg}
+.photo-frame i:nth-child(3){inset:auto auto 0 0;rotate:-90deg}
+.photo-frame i:nth-child(4){inset:auto 0 0 auto;rotate:180deg}
+.studio-help,.studio-place{display:flex;align-items:center;justify-content:center;gap:.4em;color:#174d87;white-space:nowrap;line-height:1;background:#fffcf0f5;border:.12em solid white;box-shadow:0 .12em .02em #2875c0aa,0 .18em .55em #09427e52;border-radius:2em;font-size:clamp(16px,2.97vmin,34px);padding:.38em .84em}
+.studio-help .ico{color:#1467b4;transform:rotate(-18deg)}
+.studio-help[hidden]{display:none}
+.studio-help{top:11.65%;font-size:clamp(15px,2.7vmin,32px)}
+.studio-controls{bottom:calc(var(--bot) + .27vh);text-align:center}
+.studio-controls>div+div,.studio-print section>div{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.4vmin,50px)}
+.studio-place{font-size:clamp(15px,2.8vmin,31px);padding:.32em .84em;width:max-content;margin:0 auto 1.6vh}
+.studio-controls .btn{font-size:clamp(26px,4.5vmin,50px)}
+.studio-controls .orb{width:calc(var(--button)*1.1);height:calc(var(--button)*1.1)}
+.studio-print:not([hidden]){display:grid;place-items:center;position:absolute;inset:0;background:#082453b8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9;pointer-events:auto;animation:fade .2s both}
+.studio-print img{width:min(91vw,83vh);border-radius:3%;box-shadow:0 .4vh 1vh #04174377;margin:auto auto 3.3vh;pointer-events:auto;-webkit-touch-callout:default}
+.studio-print section{max-height:90vh}
+@media (orientation:portrait){
+  body[data-screen=studio] .page-title,body[data-screen=album] .page-title{font-size:min(7.41vw,5vh);top:calc(var(--top) + .53em)}
+  .studio-help{top:12.67%;font-size:min(5vw,3vh)}
+  .studio-controls{bottom:max(6vh,var(--bot))}
+  .studio-place{font-size:min(5.4vw,3.1vh);margin-bottom:2.2vh}
+  .studio-controls .btn{font-size:min(7.7vw,4.8vh)}
+}
+@media (max-aspect-ratio:3/5){
+  body[data-screen=studio] .page-title{font-size:10vw;top:12.2%}
+  .studio-help{top:20.4%}
+  .studio-controls{bottom:max(9.8vh,var(--bot))}
+}
+@media (max-width:390px) and (orientation:portrait){
+ body[data-screen=album] .page-title{font-size:6.33vw;top:calc(var(--top) + .61em)}
+ body[data-screen=album] .corner,body[data-screen=studio] .corner{--button:43px;gap:6px}
+}
+@media (max-height:540px) and (orientation:landscape){
+ body[data-screen=studio] .page-title{font-size:7.2vh;top:var(--top)}
+ .studio-help{top:12.8%;font-size:3.41vh}
+ .studio-place{position:absolute;right:calc(100% + 4vw);top:17%;margin:0;font-size:4.2vh}
+ .studio-controls .btn{font-size:5.9vh}
+ .studio-controls .orb{width:12vh;height:12vh;font-size:6vh}
+ .studio-controls{bottom:max(2.5vh,env(safe-area-inset-bottom))}
 }
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
@@ -508,15 +554,16 @@ body[data-sketch=toy] #stage:active{cursor:grabbing}
 <meta name="twitter:image" content="https://hwanys2.github.io/starwhale/star-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="star-192.png">
-<link rel="preload" as="script" href="a/play-03c98aab3d54e1.js">
+<link rel="preload" as="script" href="a/play-1b66ba8ad99aab.js">
 <link rel="preload" as="image" href="a/45a6fd4d96044b.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/b5c280f7c75d66.woff2" crossorigin>
 <script>
-const ASSETS={"album":"a/c0436d1e620267.webp","bean":"a/c2b691b993e1fd.webp","candy":"a/5009201061db7f.webp","cast":"a/6919b951b3d119.webp","cover":"a/6258dfe904d26a.webp","garden":"a/aa2fa812bb8b75.webp","isle1":"a/eb4bbc645cb4f4.webp","isle2":"a/a79b0fc87692b5.webp","isle3":"a/507bf7470f25d7.webp","isle4":"a/2934acdea9dab2.webp","isle5":"a/aaa883ccf1dd89.webp","isle6":"a/a461683c4a120f.webp","isle7":"a/6712ce31c39f92.webp","jungle":"a/a6606f9b9aff4a.webp","logo":"a/45a6fd4d96044b.webp","memory1":"a/723352048ad5ee.webp","memory2":"a/c4c6db241b2bd2.webp","memory3":"a/21e831d4934e14.webp","memory4":"a/baed7e6af8a083.webp","memory5":"a/9c4f8947c5127a.webp","memory6":"a/7e27c23ee50cf6.webp","memory7":"a/3fcd3b859dfd12.webp","memory8":"a/3c3a02fb2cb49f.webp","night":"a/5e9238ba4472c9.webp","ocean":"a/afa77d7a5cd148.webp","pair":"a/3dbf43b9315f89.webp","portrait":"a/dd8de6fd1cb446.webp","sky":"a/810a36f0895719.webp","snow":"a/bac168886eb027.webp","sunset":"a/2df2c8e0c817df.webp","tablet":"a/d344a82056e8da.webp","tabletTall":"a/2b05ba6e1ba77b.webp","wide":"a/9412430ff270de.webp","allstars":"a/2f9cf407093f79.mp3","bell":"a/bf29a7c81643c1.mp3","boing":"a/e5aabee320d889.mp3","choose":"a/740a3b47123c11.mp3","created":"a/09e27eceedb4bb.mp3","dream":"a/13c4635bdb85f4.mp3","flight":"a/9e4f07d2a37902.mp3","flip":"a/dfb44fbb90f46a.mp3","greeting":"a/75de4c12977a04.mp3","hint1":"a/43d82a6d3ac58e.mp3","hint2":"a/308ab11a97e3b8.mp3","hint3":"a/4ecd9d8a9dc476.mp3","hint4":"a/f82b4c8a81b273.mp3","hint5":"a/30105f54cc7567.mp3","hint6":"a/aa1faca477dbf0.mp3","hint7":"a/0d09b59075b456.mp3","hint8":"a/85a2bd958f70c5.mp3","letter":"a/c193959631a4e6.mp3","partners":"a/ba5bc72daf4089.mp3","picnic":"a/48cbacc798335a.mp3","pop":"a/dd4e90a1d0879a.mp3","sketch":"a/c213e94d2baddc.mp3","spin":"a/aab1469cce40b8.mp3","swoop":"a/122d9dcf179b79.mp3","tap":"a/c1b0308ba92dc8.mp3","toss":"a/b4d7f6fd1b6036.mp3","twinkle":"a/c30077ee90bb54.mp3","waitball":"a/c19e8066053d5e.mp3","win1":"a/6c3c560a08f169.mp3","win2":"a/3214deb61e4146.mp3","win3":"a/64002d0c48d215.mp3","win4":"a/b0b92342494c3d.mp3","win5":"a/d88ce44a8de8c6.mp3","jua-en":"a/a317499f46a118.woff2","jua":"a/b5c280f7c75d66.woff2"};
+const ASSETS={"album":"a/c0436d1e620267.webp","bean":"a/c2b691b993e1fd.webp","candy":"a/5009201061db7f.webp","cast":"a/f2d30237fd8c4e.webp","cover":"a/6258dfe904d26a.webp","expressions":"a/49a21edde318ff.webp","garden":"a/aa2fa812bb8b75.webp","isle1":"a/eb4bbc645cb4f4.webp","isle2":"a/a79b0fc87692b5.webp","isle3":"a/507bf7470f25d7.webp","isle4":"a/2934acdea9dab2.webp","isle5":"a/aaa883ccf1dd89.webp","isle6":"a/a461683c4a120f.webp","isle7":"a/6712ce31c39f92.webp","jungle":"a/a6606f9b9aff4a.webp","logo":"a/45a6fd4d96044b.webp","memory1":"a/723352048ad5ee.webp","memory2":"a/c4c6db241b2bd2.webp","memory3":"a/21e831d4934e14.webp","memory4":"a/baed7e6af8a083.webp","memory5":"a/9c4f8947c5127a.webp","memory6":"a/7e27c23ee50cf6.webp","memory7":"a/3fcd3b859dfd12.webp","memory8":"a/3c3a02fb2cb49f.webp","night":"a/5e9238ba4472c9.webp","ocean":"a/afa77d7a5cd148.webp","pair":"a/3dbf43b9315f89.webp","portrait":"a/dd8de6fd1cb446.webp","sky":"a/810a36f0895719.webp","snow":"a/bac168886eb027.webp","sunset":"a/2df2c8e0c817df.webp","tablet":"a/d344a82056e8da.webp","tabletTall":"a/2b05ba6e1ba77b.webp","wide":"a/9412430ff270de.webp","allstars":"a/2f9cf407093f79.mp3","bell":"a/bf29a7c81643c1.mp3","boing":"a/e5aabee320d889.mp3","choose":"a/740a3b47123c11.mp3","created":"a/09e27eceedb4bb.mp3","dream":"a/13c4635bdb85f4.mp3","flight":"a/9e4f07d2a37902.mp3","flip":"a/dfb44fbb90f46a.mp3","greeting":"a/75de4c12977a04.mp3","hint1":"a/43d82a6d3ac58e.mp3","hint2":"a/308ab11a97e3b8.mp3","hint3":"a/4ecd9d8a9dc476.mp3","hint4":"a/f82b4c8a81b273.mp3","hint5":"a/30105f54cc7567.mp3","hint6":"a/aa1faca477dbf0.mp3","hint7":"a/0d09b59075b456.mp3","hint8":"a/85a2bd958f70c5.mp3","letter":"a/c193959631a4e6.mp3","partners":"a/ba5bc72daf4089.mp3","picnic":"a/48cbacc798335a.mp3","pop":"a/dd4e90a1d0879a.mp3","sketch":"a/c213e94d2baddc.mp3","spin":"a/aab1469cce40b8.mp3","swoop":"a/122d9dcf179b79.mp3","tap":"a/c1b0308ba92dc8.mp3","toss":"a/b4d7f6fd1b6036.mp3","twinkle":"a/c30077ee90bb54.mp3","waitball":"a/c19e8066053d5e.mp3","win1":"a/6c3c560a08f169.mp3","win2":"a/3214deb61e4146.mp3","win3":"a/64002d0c48d215.mp3","win4":"a/b0b92342494c3d.mp3","win5":"a/d88ce44a8de8c6.mp3","jua-en":"a/a317499f46a118.woff2","jua":"a/b5c280f7c75d66.woff2"};
 const proportion=innerWidth/innerHeight;
 const scene=proportion>1.96?'wide':proportion>1.49?'cover':proportion>1?'tablet':proportion>.626?'tabletTall':'portrait';
 const front=new Image();front.fetchPriority='high';front.src=ASSETS[scene];
 const logo=new Image();logo.src=ASSETS.logo;
+const characters=new Image();characters.src=ASSETS.expressions;
 </script>
 <style>
 #launch{position:fixed;inset:0;z-index:500;background:radial-gradient(ellipse at 50% 38%,#99e4ff,#2587ed);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;font:normal clamp(21px,4.4vmin,38px) Adventure,sans-serif;gap:.7em;text-shadow:0 2px #0964c6;transition:opacity .26s}
@@ -533,13 +580,13 @@ const logo=new Image();logo.src=ASSETS.logo;
 const box=document.getElementById('launch')
 function failed(){box.querySelector('span').textContent='인터넷 연결을 확인해 줘!';box.querySelector('a').hidden=false}
 async function ready(){
-  try{await Promise.all([front.decode(),logo.decode(),document.fonts.ready])}catch{if(!front.naturalWidth||!logo.naturalWidth)return failed()}
-  if(!document.querySelector('[data-action=start]'))return failed()
+  try{await Promise.all([front.decode(),logo.decode(),document.fonts.ready,characters.decode().catch(()=>{})])}catch{if(!front.naturalWidth||!logo.naturalWidth)return failed()}
+  if(!document.querySelector('[data-action=start],[data-action=snap]'))return failed()
   box.style.opacity=0;box.style.pointerEvents='none';setTimeout(()=>box.remove(),320)
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 }
 </script>
-<script defer src="a/play-03c98aab3d54e1.js" onerror="failed()" onload="ready()"></script>
+<script defer src="a/play-1b66ba8ad99aab.js" onerror="failed()" onload="ready()"></script>
 <!-- Licenses
 Copyright 2018 The BM JUA Project Authors
 

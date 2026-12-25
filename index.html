@@ -445,6 +445,54 @@ body[data-sketch=toy] #stage:active{cursor:grabbing}
  .nine .mini-photo:last-child .mini-name{font-size:2.65vh}
  .nine .mini-photo:last-child .photo-seal{font-size:1.6vh}
 }
+
+/* Shared and individual boarding passes use the game's original cover artwork. */
+.pass-control{--button:clamp(41px,min(4.64vw,7.5vh),76px)}
+.pass-face{display:block;position:relative;aspect-ratio:1/1;flex:none;border-radius:50%;background-color:#7edfff;background-repeat:no-repeat}
+.face-0{background-image:var(--pass-together);background-size:146% auto;background-position:50% 42%}
+.face-1,.face-2{background-image:var(--pass-hero);background-size:453% auto}
+.face-1{background-position:61% 4.2%}
+.face-2{background-position:83.3% 6.2%}
+.pass-control .pass-face{width:100%;height:100%}
+.pass-control .orb{box-shadow:0 .12em 0 #0571b79c,0 .21em .43em #0c538255}
+.pass-control i,.pass-card i{position:absolute;display:grid;place-items:center;border-radius:50%;color:white;border:.12em solid white;box-shadow:0 .085em 0 #115f9991}
+.pass-control i{bottom:-11%;right:-15%;width:.94em;height:.94em;background:#087ddb}
+.pass-control i .ico{font-size:.48em;filter:none;transform:rotate(90deg)}
+.ticket-panel{
+  --unit:min(5.2vw,7.3vh,56px);font-size:var(--unit);width:min(92vw,113vh,894px);
+  text-align:center;padding:1.05em .82em .74em;
+}
+.ticket-panel>.orb{position:absolute;right:-.19em;top:-.35em;--button:clamp(41px,8vmin,70px)}
+.ticket-panel h2{font-size:1em;color:#0a4f9a}
+.ticket-panel p{margin:.94em auto .25em;font-size:max(15px,.51em);color:#245585}
+.all-passes{display:flex;justify-content:center;gap:4%;margin:.68em 0 0}
+.pass-card{
+ --ink:#016296;--light:#cdf5ff;--edge:#45bfe5;
+ position:relative;background:var(--light);width:29%;padding:.37em .1em .23em;
+ color:var(--ink);border:.073em solid var(--edge);border-radius:.57em;
+ box-shadow:inset 0 .045em .035em #fff,0 .102em var(--edge),0 .23em .4em #25588925;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.pass-1{--ink:#a74709;--light:#ffedb0;--edge:#ffaf2a}
+.pass-2{--ink:#b62259;--light:#ffdce8;--edge:#ff7394}
+.pass-card[aria-pressed=true]{outline:.076em solid #1255b3;outline-offset:.115em}
+.pass-card:focus-visible{outline:.11em solid #1644af;outline-offset:.12em;scale:1.045}
+.pass-card i{right:-.2em;top:-.3em;width:1.08em;height:1.08em;border:.09em solid white;background:#085fcb}
+.pass-card i .ico{width:60%;height:60%}
+.pass-card .pass-face{width:74%;border:.088em solid #fff;box-shadow:0 .065em .12em #15406d34}
+.pass-owner{font-size:.82em;line-height:1.22;margin:.19em auto .22em}
+.pass-score{color:#194a7a;font-size:max(15px,.53em);display:flex;align-items:center;justify-content:center;gap:.24em;line-height:1.18;border-top:.08em dashed var(--edge);width:94%;padding-top:.39em}
+.pass-score .ico{fill:#ffbc16;color:#ffaf00;filter:drop-shadow(0 .065em 0 #bc620b)}
+@media (max-aspect-ratio:1/1) {
+  .pass-control{--button:clamp(39px,10vw,54px);left:max(2.7vw,env(safe-area-inset-left));top:max(2.4vh,env(safe-area-inset-top))}
+  .ticket-panel {--unit:min(7.1vw,5.1vh);padding:1.12em .5em .86em}
+  .all-passes{gap:4.1%;margin-top:.81em}
+  .pass-card{width:29.2%;padding:.34em .03em .26em;border-radius:.5em}
+  .pass-card .pass-face{width:86%;border-width:.092em}
+  .pass-card i{width:.98em;height:.98em}
+  .ticket-panel p{font-size:max(14px,.61em)}
+  .pass-score{font-size:max(15px,.6em)}
+}
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -460,7 +508,7 @@ body[data-sketch=toy] #stage:active{cursor:grabbing}
 <meta name="twitter:image" content="https://hwanys2.github.io/starwhale/star-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="star-192.png">
-<link rel="preload" as="script" href="a/play-192650b4625ef8.js">
+<link rel="preload" as="script" href="a/play-03c98aab3d54e1.js">
 <link rel="preload" as="image" href="a/45a6fd4d96044b.webp">
 <link rel="preload" as="font" type="font/woff2" href="a/b5c280f7c75d66.woff2" crossorigin>
 <script>
@@ -491,7 +539,7 @@ async function ready(){
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 }
 </script>
-<script defer src="a/play-192650b4625ef8.js" onerror="failed()" onload="ready()"></script>
+<script defer src="a/play-03c98aab3d54e1.js" onerror="failed()" onload="ready()"></script>
 <!-- Licenses
 Copyright 2018 The BM JUA Project Authors
 
